@@ -21,7 +21,31 @@ client.connect(err => {
             id SERIAL PRIMARY KEY,
             name VARCHAR(20),
             email VARCHAR(50)
-        ); 
+        );
+        
+        CREATE TABLE IF NOT EXISTS Users(
+            id SERIAL PRIMARY KEY,
+            name VARCHAR(20),
+            email VARCHAR(50)
+        );
+
+        CREATE TABLE IF NOT EXISTS Buses(
+            id SERIAL PRIMARY KEY,
+            busNumber VARCHAR(20),
+            totalseats INT,
+            availableSeats INT
+        );
+
+        CREATE TABLE IF NOT EXISTS Bookings(
+            id SERIAL PRIMARY KEY,
+            seatNumber INT
+        );
+
+        CREATE TABLE IF NOT EXISTS Payments(
+            id SERIAL PRIMARY KEY,
+            amountPaid DECIMAL(10,2),
+            paymentStatus VARCHAR(20)
+        );
     `;
 
   client.query(creationQuery, (err, res) => {
